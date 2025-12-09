@@ -1,4 +1,3 @@
-import { setSelectionRange } from "@testing-library/user-event/dist/utils";
 import React, { useState } from "react";
 import { Box, SimpleGrid, Image } from "@chakra-ui/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -6,14 +5,14 @@ import { faTimes, faCloudUploadAlt } from "@fortawesome/free-solid-svg-icons";
 import axios from "axios";
 import FormData from "form-data";
 
-async function postImage(image, albumid) {
-  console.log("Image: ", image);
+async function postImage(images, albumid) {
+  console.log("Image: ", images);
   const formData = new FormData();
 
-  for (let i = 0; i < image.length; i++) {
-    formData.append("img", image[i]);
-    formData.append("caption", albumid);
-  }
+  images.forEach((imgFile) => {
+    formData.append("img", imgFile);
+  });
+  formData.append("caption", albumid);
 
   try {
     await axios.post("/upload", formData, {
@@ -34,13 +33,12 @@ function SetAlbum() {
   const albumid = queryParams.get("id");
 
   const [selectedImages, setSelectedImages] = useState([]);
-  //const [images, setImages] = useState([]);
-  const [[file], setFile] = useState([]);
+  const [files, setFiles] = useState([]);
 
   const onSelectFile = (event) => {
     console.log("event-target-files: ", event.target.files);
     const selectedFiles = event.target.files;
-    setFile((prevFiles) => prevFiles.concat(event.target.files));
+    setFiles((prevFiles) => prevFiles.concat(Array.from(event.target.files)));
 
     const selectedFlesArray = Array.from(selectedFiles);
     console.log("selectedFlesArray: ", selectedFlesArray);
@@ -57,7 +55,7 @@ function SetAlbum() {
   //képfeltöltés
   const submit = async () => {
     console.log(selectedImages);
-    const result = await postImage(file, albumid);
+    const result = await postImage(files, albumid);
     //setImages([result.image, ...images]);
   };
 

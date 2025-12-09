@@ -1,8 +1,15 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
+import axios from 'axios';
 
-test('renders learn react link', () => {
+jest.mock('axios');
+
+test('shows the album creation flow', async () => {
+  axios.mockResolvedValue({ data: 0 });
+
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+
+  expect(
+    await screen.findByRole('heading', { name: /welcome/i })
+  ).toBeInTheDocument();
 });

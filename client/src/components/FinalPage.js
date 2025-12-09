@@ -14,7 +14,7 @@ import "../App.css";
 const FinalPage = () => {
   const [imageUrls, setImageUrls] = useState([]);
   const queryParams = new URLSearchParams(window.location.search);
-  const id = queryParams.get("id");
+  const id = queryParams.get("id") || "local-demo";
   console.log("FINALPAGE", id);
 
   useEffect(() => {
@@ -27,7 +27,7 @@ const FinalPage = () => {
         console.log(err);
         setError(err.message);
       });
-  }, []);
+  }, [id]);
 
   const [error, setError] = useState("");
 

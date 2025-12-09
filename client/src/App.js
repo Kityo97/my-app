@@ -10,7 +10,7 @@ function App() {
   const [error, setError] = useState();
 
   const queryParams = new URLSearchParams(window.location.search);
-  const id = queryParams.get("id");
+  const id = queryParams.get("id") || "local-demo";
   console.log(id);
 
   useEffect(() => {
@@ -25,7 +25,7 @@ function App() {
       }
     };
     fetchData();
-  }, []);
+  }, [id]);
 
   const PageDisplay = () => {
     console.log("PAGE DISPLAY");
